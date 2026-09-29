@@ -2,7 +2,7 @@
 
 <div align="center">
   <h1>
-    <img src="./Docs/LOGO.png" alt="E-Commerce Pro" width="200" height="200" />
+    <img src="./Docs/LOGO.png" alt="E-Commerce Pro" width="400" height="400" />
   </h1>
   <p><strong>Ecom-A Full-Stack MERN Application for Online Clothing Brands</strong></p>
   <p>
