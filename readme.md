@@ -26,6 +26,7 @@
 - [x] Password resetting via email verification using OTP.
 - [x] Role bassed access control dedicated dashboards for Admin and User.
 - [x] Admin Dashboard contain features for Order,Costumer and Products managment with Site configuration (Footer,Navbar,HomePage Styles)
+- [x] Storing Products Media i.e Images on Cloudnary
 - [x] User Dashboard contain features for Order tracking,recent orders,saving default delivery address for orders and Forget Password.
 - [x] Live search in the navbar with MongoDB regex querying across product names, categories, and descriptions.
 - [x] Multi-facet catalog filtering by categories, dual-thumb interactive price range sliders, color swatches, and dress styles.
