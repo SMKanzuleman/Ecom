@@ -1,24 +1,9 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "react-icons/fi";
-import API from "../Utils/API";
+import { useSite } from "../context/SiteContext";
 
 const BrowsingSTyles = () => {
-    const [homeStyles, setHomeStyles] = useState<any[]>([]);
-
-    useEffect(() => {
-        const fetchHomeStyles = async () => {
-            try {
-                const res = await API.get("/products/HomeStyles");
-                if (res.data?.homeStyles) {
-                    setHomeStyles(res.data.homeStyles);
-                }
-            } catch (error) {
-                console.error("Failed to fetch home styles:", error);
-            }
-        };
-        fetchHomeStyles();
-    }, []);
+    const { homeStyles } = useSite();
 
     const getSlotData = (slotNum: number) => {
         const found = homeStyles.find((s: any) => s.HomeSlot === slotNum);

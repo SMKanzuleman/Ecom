@@ -1,4 +1,4 @@
-import { Routes, Route, Outlet } from 'react-router-dom';
+import { Routes, Route, Outlet } from 'react-router-dom'
 import { Auth } from './pages/Auth';
 import Home from './pages/Home';
 import ProductDetail from './pages/ProductDetail';
@@ -13,9 +13,11 @@ import "react-toastify/dist/ReactToastify.css"
 import { UserDashboard } from './pages/UserDashboard';
 import ProtectedRout from './Middlewares/ProtectedRout';
 import ResetPassword from './components/User/ResetPassword';
-
+import { useEffect, useState } from 'react';
+import { useSite } from './context/SiteContext';
+import { InitialLoader } from './components/InitialLoader';
+import logo from './assets/logo.svg'
 import { Footer } from './components/Footer';
-
 import {
   OrderSuccess
 
@@ -39,6 +41,27 @@ const ShowNavAndFooter = () => {
 
 
 export const App = () => {
+  const { isInitialLoading, progress } = useSite();
+  const [displayProgress, setDisplayProgress] = useState(0);
+  const [isSlowLoad, setIsSlowLoad] = useState(false);
+
+  useEffect(() => {
+    if (!isInitialLoading) return;
+    const timer = setTimeout(() => setIsSlowLoad(true), 3500);
+    return () => clearTimeout(timer);
+  }, [isInitialLoading]);
+
+  useEffect(() => {
+    if (displayProgress >= progress) return;
+    const stepTimer = setTimeout(() => {
+      setDisplayProgress((prev) => Math.min(prev + 2, progress));
+    }, 16);
+    return () => clearTimeout(stepTimer);
+  }, [displayProgress, progress]);
+
+  if (isInitialLoading) {
+    return <InitialLoader progress={progress} isSlowLoad={isSlowLoad} />;
+  }
 
   return (
     <div>

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaTwitter, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
-import { useEffect, useState } from "react";
-import API, { APIERROR } from "../Utils/API";
+import { useState } from "react";
+import { useSite } from "../context/SiteContext";
 
 export const Footer = () => {
 
@@ -10,49 +10,22 @@ export const Footer = () => {
     const [SelectedCategory, setSelectedCategory] = useState('')
     const [SelectedStyle, setSelectedStyle] = useState('')
 
+    const { footerData } = useSite();
+
     // Explore Pages list
-    const [ExploreLinks, setExploreLinks] = useState<any[]>([])
+    const ExploreLinks: any[] = footerData?.ExplorePagesLinks || [];
 
-    // Contact Details States
-    const [ContactEmail, setContactEmail] = useState('')
-    const [ContactPhone, setContactPhone] = useState('')
-    const [BusinessAddress, setBusinessAddress] = useState('')
-    const [BusinessTimings, setBusinessTimings] = useState('')
+    // Contact Details
+    const ContactEmail = footerData?.ContactEmail || '';
+    const ContactPhone = footerData?.ContactPhone || '';
+    const BusinessAddress = footerData?.Address || '';
+    const BusinessTimings = footerData?.BusinessTimings || '';
 
-    // Brand & Social Links States
-    const [BrandDescription, setBrandDescription] = useState('')
-    const [FacebookUrl, setFacebookUrl] = useState('')
-    const [InstagramUrl, setInstagramUrl] = useState('')
-    const [TwitterUrl, setTwitterUrl] = useState('')
-
-
-    const FetchFooterConfig = async () => {
-        try {
-            const res = await API.get("/site/footer");
-            if (res.data?.Footer) {
-                const f = res.data.Footer;
-                if (f.ExplorePagesLinks) {
-                    setExploreLinks(f.ExplorePagesLinks);
-                }
-                if (f.ContactEmail) setContactEmail(f.ContactEmail);
-                if (f.ContactPhone) setContactPhone(f.ContactPhone);
-                if (f.Address) setBusinessAddress(f.Address);
-                if (f.BusinessTimings) setBusinessTimings(f.BusinessTimings);
-                if (f.BrandDescription) setBrandDescription(f.BrandDescription);
-                if (f.SocialLinks) {
-                    if (f.SocialLinks.Facebook) setFacebookUrl(f.SocialLinks.Facebook);
-                    if (f.SocialLinks.Instagram) setInstagramUrl(f.SocialLinks.Instagram);
-                    if (f.SocialLinks.Twitter) setTwitterUrl(f.SocialLinks.Twitter);
-                }
-            }
-        } catch (error) {
-            APIERROR(error, "Error in Fetching Footer Config")
-        }
-    };
-
-    useEffect(() => {
-        FetchFooterConfig()
-    }, [])
+    // Brand & Social Links
+    const BrandDescription = footerData?.BrandDescription || '';
+    const FacebookUrl = footerData?.SocialLinks?.Facebook || '';
+    const InstagramUrl = footerData?.SocialLinks?.Instagram || '';
+    const TwitterUrl = footerData?.SocialLinks?.Twitter || '';
 
     return (
         <footer className="w-full bg-black mt-auto">

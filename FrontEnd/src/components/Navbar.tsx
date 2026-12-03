@@ -7,7 +7,8 @@ import { FaCartShopping } from "react-icons/fa6";
 import logo from '../assets/logo.svg'
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import API, { APIERROR } from '../Utils/API';
+import API from '../Utils/API';
+import { useSite } from '../context/SiteContext';
 import { ProductImage } from '../Utils/ProductImage';
 import { motion } from 'motion/react'
 import { fadeInDown, fadeInUp, scaleUp, staggerContainer } from '../Utils/Motion';
@@ -23,30 +24,12 @@ const Navbar = () => {
 
     const SearchRef = useRef<HTMLDivElement>(null)
 
-    const [ExploreLinks, setExploreLinks] = useState<any[]>([])
-    const [NavLinksLoading, setNavLinksLoading] = useState(true)
-
-    const FetchNavLinks = async () => {
-        setNavLinksLoading(true)
-        try {
-            const res = await API.get("/site/footer");
-            if (res.data?.Footer) {
-                const f = res.data.Footer;
-                if (f.ExplorePagesLinks) {
-                    setExploreLinks(f.ExplorePagesLinks);
-                }
-            }
-        } catch (error) {
-            console.log(error)
-            APIERROR(error, "Error in Fetching Footer Config")
-        } finally {
-            setNavLinksLoading(false)
-        }
-    };
+    const { footerData } = useSite();
+    const ExploreLinks: any[] = footerData?.ExplorePagesLinks || [];
+    const NavLinksLoading = false;
 
 
     useEffect(() => {
-        FetchNavLinks()
 
         const HandleOutside = (event: MouseEvent) => {
             if (SearchRef.current && !SearchRef.current.contains(event?.target as Node)) {
